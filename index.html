@@ -250,9 +250,9 @@
       max-width: 560px;
     }
 
-    /* 自作イラストの月をふわっと浮かせる */
+/* 自作イラストの月をふわっと浮かせる */
     .moon-stage {
-      width: 156px;
+      width: 170px;
       margin: 0 auto 14px;
       animation: floatMoon 5.5s ease-in-out infinite;
     }
@@ -261,9 +261,21 @@
       height: auto;
       display: block;
       mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 74%);
-      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 74%);
-      filter: drop-shadow(0 0 16px rgba(255, 224, 120, 0.35));
+      -webkit-mask-image: radial-gradient(
+        ellipse 62% 58% at 50% 50%,
+        rgba(0, 0, 0, 1) 35%,
+        rgba(0, 0, 0, 0.72) 58%,
+        rgba(0, 0, 0, 0.25) 76%,
+        rgba(0, 0, 0, 0) 94%
+      );
+      mask-image: radial-gradient(
+        ellipse 62% 58% at 50% 50%,
+        rgba(0, 0, 0, 1) 35%,
+        rgba(0, 0, 0, 0.72) 58%,
+        rgba(0, 0, 0, 0.25) 76%,
+        rgba(0, 0, 0, 0) 94%
+      );
+      filter: drop-shadow(0 0 18px rgba(255, 224, 120, 0.32));
     }
     }
     @keyframes floatMoon {

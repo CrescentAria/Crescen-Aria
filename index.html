@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
       background:
@@ -19,7 +20,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 20px 80px;
+      padding: 76px 20px 88px;
       position: relative;
       overflow-x: hidden;
       text-align: center;
@@ -41,6 +42,207 @@
       0%, 100% { opacity: 0.25; transform: scale(0.9); }
       50% { opacity: 0.95; transform: scale(1.15); }
     }
+
+    /* 右上MENUボタン */
+    .menu-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 17, 32, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 198, 95, 0.42);
+      color: #f3c65f;
+      font-family: "Cinzel", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+    .menu-btn:hover {
+      background: rgba(243, 198, 95, 0.16);
+      border-color: rgba(243, 198, 95, 0.7);
+    }
+    .menu-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* メニュー背景オーバーレイ＆ドロワー */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 9, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .menu-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(300px, 82vw);
+      height: 100vh;
+      background: linear-gradient(180deg, #16142b 0%, #0b0d18 100%);
+      border-left: 1px solid rgba(243, 198, 95, 0.28);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      padding: 24px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transform: translateX(100%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .side-menu.is-open {
+      transform: translateX(0);
+    }
+    .side-menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .side-menu-title {
+      font-family: "Cinzel", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: #f3c65f;
+      font-weight: 700;
+    }
+    .close-menu-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f4f5f8;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .close-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .menu-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-item-btn,
+    .menu-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: #f4f5f8;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .menu-item-btn:hover,
+    .menu-link:hover {
+      background: rgba(243, 198, 95, 0.12);
+      border-color: rgba(243, 198, 95, 0.4);
+    }
+    .menu-badge {
+      font-size: 11px;
+      color: #f3c65f;
+      opacity: 0.9;
+    }
+
+    /* 最新動画・モットーの開閉パネル */
+    .special-box {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(243, 198, 95, 0.28);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: left;
+      animation: fadePanel 0.3s ease;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .special-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .special-box-title {
+      font-family: "Cinzel", "Zen Old Mincho", serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: #f3c65f;
+      font-weight: 700;
+    }
+    .mini-close-btn {
+      background: transparent;
+      border: none;
+      color: rgba(244, 245, 248, 0.7);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .mini-close-btn:hover {
+      color: #ffffff;
+    }
+    .video-card {
+      background: rgba(9, 11, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .video-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .video-meta {
+      font-size: 12px;
+      color: rgba(244, 245, 248, 0.72);
+      margin-bottom: 10px;
+    }
+    .video-link {
+      display: inline-block;
+      color: #d8dcff;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .motto-quote {
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+      color: rgba(244, 245, 248, 0.94);
+    }
+
     .container {
       position: relative;
       z-index: 1;
@@ -151,24 +353,236 @@
       padding-top: 2px;
       padding-bottom: 4px;
     }
-    .member-card {<div class="member-list">
-  <div class="member-card">
-    <div>▶ 🎤依琉歌（Iruka）/ leader</div>
-    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
-ボーカルの依琉歌です🐬
-    </div>
-  </div>
-  <div class="member-card">
-    <div>▶ 🌙るる(Ruru)/ video editor </div>
-    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
-動画編集しています！
-　<div class="member-card">
-    <div>▶ 🌙葵(Aoi)/ video editor </div>
-    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
-      ここに2人目の自己紹介文を書くよ。                  
-    </div>
-  </div>
-</div>
+    .member-card {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10
+      border-radius: 10px;
+      padding: 15px 18px;
+      text-align: left;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      transform: translateY(-6px);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease, background 0.25s ease;
+    }
+    .member-panel.is-open .member-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .member-panel.is-open .member-card:nth-child(2) {
+      transition-delay: 0.07s;
+    }
+    .member-panel.is-open .member-card:nth-child(3) {
+      transition-delay: 0.14s;
+    }
+    .member-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .news-text {
+      font-size: 15px;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+      color: rgba(244, 245, 248, 0.92);
+    }
+    .profile-text {
+      font-size: 15px;
+      line-height: 1.95;
+      letter-spacing: 0.04em;
+      color: rgba(244, 245, 248, 0.92);
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: #d8dcff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .links a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <button
+    type="button"
+    class="menu-btn"
+    id="menuOpenBtn"
+    aria-expanded="false"
+    aria-controls="sideMenu"
+  >
+    <span>☰</span>
+    <span>MENU</span>
+  </button>
+
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+
+  <aside class="side-menu" id="sideMenu" aria-label="サイトメニュー">
+    <div class="side-menu-header">
+      <span class="side-menu-title">MENU</span>
+      <button type="button" class="close-menu-btn" id="menuCloseBtn" aria-label="メニューを閉じる">×</button>
+    </div>
+    <ul class="menu-nav-list">
+      <li>
+        <button type="button" class="menu-item-btn" id="openLatestVideoBtn">
+          <span>最新動画</span>
+          <span class="menu-badge">OPEN</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="menu-item-btn" id="openMottoBtn">
+          <span>モットー</span>
+          <span class="menu-badge">OPEN</span>
+        </button>
+      </li>
+      <li>
+        <a href="#member-section" class="menu-link">
+          <span>MEMBER</span>
+          <span class="menu-badge">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="#news-section" class="menu-link">
+          <span>NEWS</span>
+          <span class="menu-badge">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="#profile-section" class="menu-link">
+          <span>PROFILE</span>
+          <span class="menu-badge">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="#links-section" class="menu-link">
+          <span>LINKS</span>
+          <span class="menu-badge">→</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="container">
+    <header>
+      <div class="moon-stage">
+        <img src="IMG_0809.jpeg" alt="Crescent Aria Moon" class="moon-img" />
+      </div>
+      <h1>Crescent Aria</h1>
+      <p class="subtitle">Official Website</p>
+    </header>
+
+    <!-- メニューから開ける「最新動画」パネル -->
+    <div class="special-box" id="latestVideoBox" hidden>
+      <div class="special-box-head">
+        <span class="special-box-title">LATEST VIDEO</span>
+        <button type="button" class="mini-close-btn" data-close-box="latestVideoBox">閉じる ✕</button>
+      </div>
+      <div class="video-card">
+        <div class="video-title">【最新動画タイトルをここに入れる】</div>
+        <div class="video-meta">2026.12.XX ／ Vocal: 依琉歌 ／ Movie: るる・葵</div>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="video-link">動画ページを開く →</a>
+      </div>
+    </div>
+
+    <!-- メニューから開ける「モットー」パネル -->
+    <div class="special-box" id="mottoBox" hidden>
+      <div class="special-box-head">
+        <span class="special-box-title">OUR MOTTO</span>
+        <button type="button" class="mini-close-btn" data-close-box="mottoBox">閉じる ✕</button>
+      </div>
+      <p class="motto-quote">
+        欠けた夜にもそれぞれの光がある。完璧じゃなくても、今の私たちにしか紡げない音と映像で、誰かの夜にそっと寄り添う。
+      </p>
+    </div>
+
+    <section id="member-section" style="margin-top: 28px;">
+      <button
+        type="button"
+        class="member-toggle"
+        id="memberToggle"
+        aria-expanded="false"
+        aria-controls="memberPanel"
+      >
+        <span>MEMBER</span>
+        <span class="chevron" aria-hidden="true">▼</span>
+      </button>
+
+      <div class="member-panel" id="memberPanel">
+        <div class="member-panel-inner">
+          <div class="member-list">
+            <div class="member-card">
+              <div>▶ 🎤依琉歌（Iruka）/ leader</div>
+              <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+                ボーカルの依琉歌です🐬
+              </div>
+            </div>
+            <div class="member-card">
+              <div>▶ 🌙るる(Ruru)/ video editor</div>
+              <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+                動画編集しています！
+              </div>
+            </div>
+            <div class="member-card">
+              <div>▶ 🌙葵(Aoi)/ video editor</div>
+              <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+                動画編集担当の葵です！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news-section">
+      <h2>NEWS</h2>
+      <p class="news-text">2026.12.XX Crescent Aria 公式サイト（仮）開設！</p>
+    </section>
+
+    <section id="profile-section">
+      <h2>PROFILE</h2>
+      <p class="profile-text">欠けた月のように不完全でも、誰かの心に寄り添う旋律を奏でます。</p>
+    </section>
+
+    <section id="links-section">
+      <h2>LINKS</h2>
+      <div class="links">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.nicovideo.jp/" target="_blank" rel="noopener noreferrer">ニコニコ動画</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // MEMBERタップで開閉
+    const memberToggle = document.getElementById("memberToggle");
+    const memberPanel = document.getElementById("memberPanel");
+
+    memberToggle.addEventListener("click", () => {
+      const isOpen = memberToggle.getAttribute("aria-expanded") === "true";
+      memberToggle.setAttribute("aria-expanded", String(!isOpen));
+      memberPanel.classList.toggle("is-open", !isOpen);
+    });
+
+    // 右上MENUドロワーの開閉
+    const menuOpenBtn = document.getElementById("menuOpenBtn");
+    const menuCloseBtn = document.getElementById("menuCloseBtn");
+    const sideMenu = document.getElementById("sideMenu");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+
+    function setMenuOpen(open) {
+      sideMenu.classList.toggle("is-open", open);
+      menuBackdrop.classList.toggle("is-open", open);
+      menuOpenBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    menuOpenBtn.addEventListener("click", () => setMenuOpen(true));
+    menuCloseBtn.addEventListener("click", () => setMenuOpen(false

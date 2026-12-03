@@ -252,7 +252,7 @@
 
     /* 自作イラストの月をふわっと浮かせる */
     .moon-stage {
-      width: 150px;
+      width: 156px;
       margin: 0 auto 14px;
       animation: floatMoon 5.5s ease-in-out infinite;
     }
@@ -260,9 +260,11 @@
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 16px;
       mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 74%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 74%);
       filter: drop-shadow(0 0 16px rgba(255, 224, 120, 0.35));
+    }
     }
     @keyframes floatMoon {
       0%, 100% { transform: translateY(0px); }

@@ -4,13 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crescent Aria | Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #161b2e 0%, #090b12 65%, #05060a 100%);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(126, 74, 189, 0.34) 0%, rgba(74, 42, 128, 0.14) 28%, transparent 55%),
+        radial-gradient(circle at 50% 18%, #161b2e 0%, #090b12 65%, #05060a 100%);
       color: #f4f5f8;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-family: "Zen Old Mincho", -apple-system, BlinkMacSystemFont, "Hiragino Mincho ProN", serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -29,7 +34,7 @@
       position: absolute;
       border-radius: 50%;
       background: #ffffff;
-      opacity: 0.7;
+      opacity: 0.75;
       animation: twinkle 3.5s infinite ease-in-out;
     }
     @keyframes twinkle {
@@ -42,33 +47,59 @@
       width: 100%;
       max-width: 560px;
     }
-    .moon-icon {
-      font-size: 46px;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 14px rgba(255, 224, 102, 0.45));
+
+    /* 月＋土星みたいな輪っか */
+    .moon-stage {
+      position: relative;
+      width: 120px;
+      height: 84px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatMoon 5.5s ease-in-out infinite;
     }
+    .moon-ring {
+      position: absolute;
+      width: 108px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(247, 214, 122, 0.58);
+      box-shadow:
+        0 0 12px rgba(247, 214, 122, 0.28),
+        inset 0 0 10px rgba(196, 160, 255, 0.2);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .moon-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 50px;
+      line-height: 1;
+      filter: drop-shadow(0 0 18px rgba(255, 224, 120, 0.55)) drop-shadow(0 0 32px rgba(162, 118, 255, 0.25));
+    }
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
     h1 {
-      font-size: clamp(28px, 6vw, 40px);
+      font-family: "Cinzel", "Zen Old Mincho", serif;
+      font-size: clamp(28px, 6vw, 42px);
       letter-spacing: 0.14em;
       font-weight: 600;
       margin-bottom: 10px;
+      text-shadow: 0 0 22px rgba(190, 165, 255, 0.22);
     }
     .subtitle {
-      font-size: 14px;
-      color: rgba(244, 245, 248, 0.8);
-      letter-spacing: 0.06em;
+      font-family: "Cinzel", sans-serif;
+      font-size: 13px;
+      color: rgba(244, 245, 248, 0.82);
+      letter-spacing: 0.16em;
       margin-bottom: 52px;
     }
     section {
       margin-bottom: 44px;
-    }
-    h2 {
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      color: #f3c65f;
-      margin-bottom: 18px;
-      font-weight: 700;
     }
 
     /* MEMBERタップ開閉ボタン */
@@ -80,10 +111,11 @@
       background: rgba(243, 198, 95, 0.08);
       border: 1px solid rgba(243, 198, 95, 0.35);
       color: #f3c65f;
+      font-family: "Cinzel", sans-serif;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.18em;
-      padding: 10px 22px;
+      letter-spacing: 0.2em;
+      padding: 10px 24px;
       border-radius: 999px;
       cursor: pointer;
       margin-bottom: 16px;
@@ -98,11 +130,20 @@
     }
     .chevron {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .member-toggle[aria-expanded="true"] .chevron {
       transform: rotate(180deg);
+    }
+
+    h2 {
+      font-family: "Cinzel", sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: #f3c65f;
+      margin-bottom: 18px;
+      font-weight: 700;
     }
 
     /* メンバー一覧のスライド＆フェード演出 */
@@ -133,7 +174,7 @@
       padding: 15px 18px;
       text-align: left;
       font-size: 15px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       transform: translateY(-6px);
       opacity: 0;
       transition: transform 0.35s ease, opacity 0.35s ease, background 0.25s ease;
@@ -151,12 +192,14 @@
 
     .news-text {
       font-size: 15px;
-      line-height: 1.8;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
       color: rgba(244, 245, 248, 0.92);
     }
     .profile-text {
       font-size: 15px;
-      line-height: 1.9;
+      line-height: 1.95;
+      letter-spacing: 0.04em;
       color: rgba(244, 245, 248, 0.92);
     }
     .links {
@@ -170,6 +213,7 @@
       text-decoration: underline;
       text-underline-offset: 4px;
       font-size: 15px;
+      letter-spacing: 0.04em;
     }
     .links a:hover {
       color: #ffffff;
@@ -180,7 +224,10 @@
   <div class="stars" id="stars"></div>
   <main class="container">
     <header>
-      <div class="moon-icon">🌙✨🎵</div>
+      <div class="moon-stage">
+        <span class="moon-ring" aria-hidden="true"></span>
+        <div class="moon-icon">🌙</div>
+      </div>
       <h1>Crescent Aria</h1>
       <p class="subtitle">Official Website</p>
     </header>
@@ -254,4 +301,4 @@
     }
   </script>
 </body>
-</html>ー
+</html>

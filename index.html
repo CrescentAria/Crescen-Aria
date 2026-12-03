@@ -48,35 +48,20 @@
       max-width: 560px;
     }
 
-    /* 月＋土星みたいな輪っか */
+    /* 自作イラストの月をふわっと浮かせる */
     .moon-stage {
-      position: relative;
-      width: 120px;
-      height: 84px;
+      width: 150px;
       margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       animation: floatMoon 5.5s ease-in-out infinite;
     }
-    .moon-ring {
-      position: absolute;
-      width: 108px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(247, 214, 122, 0.58);
-      box-shadow:
-        0 0 12px rgba(247, 214, 122, 0.28),
-        inset 0 0 10px rgba(196, 160, 255, 0.2);
-      transform: rotate(-18deg);
-      pointer-events: none;
-    }
-    .moon-icon {
-      position: relative;
-      z-index: 1;
-      font-size: 50px;
-      line-height: 1;
-      filter: drop-shadow(0 0 18px rgba(255, 224, 120, 0.55)) drop-shadow(0 0 32px rgba(162, 118, 255, 0.25));
+    .IMG_0809.jpeg
+    {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 16px rgba(255, 224, 120, 0.35));
     }
     @keyframes floatMoon {
       0%, 100% { transform: translateY(0px); }
@@ -225,8 +210,7 @@
   <main class="container">
     <header>
       <div class="moon-stage">
-        <span class="moon-ring" aria-hidden="true"></span>
-        <div class="moon-icon">🌙</div>
+        <img src="moon.jpg" alt="Crescent Aria Moon" class="moon-img" />
       </div>
       <h1>Crescent Aria</h1>
       <p class="subtitle">Official Website</p>

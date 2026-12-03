@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crescent Aria | Official Website</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #161b2e 0%, #090b12 65%, #05060a 100%);
+      color: #f4f5f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 20px 80px;
+      position: relative;
+      overflow-x: hidden;
+      text-align: center;
+    }
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.7;
+      animation: twinkle 3.5s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+    }
+    .moon-icon {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 14px rgba(255, 224, 102, 0.45));
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 40px);
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: rgba(244, 245, 248, 0.8);
+      letter-spacing: 0.06em;
+      margin-bottom: 52px;
+    }
+    section {
+      margin-bottom: 44px;
+    }
+    h2 {
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: #f3c65f;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .member-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px 18px;
+      text-align: left;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+    }
+    .news-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(244, 245, 248, 0.92);
+    }
+    .profile-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(244, 245, 248, 0.92);
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: #d8dcff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 15px;
+    }
+    .links a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <main class="container">
+    <header>
+      <div class="moon-icon">🌙✨🎵</div>
+      <h1>Crescent Aria</h1>
+      <p class="subtitle">Official Website</p>
+    </header>
+
+    <section>
+      <h2>MEMBER</h2>
+      <div class="member-list">
+        <div class="member-card">▶ 🎤依琉歌（Iruka）/ leader</div>
+        <div class="member-card">▶ 🌙メンバー名 / 担当パート</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>NEWS</h2>
+      <p class="news-text">2026.12.XX Crescent Aria 公式サイト（仮）開設！</p>
+    </section>
+
+    <section>
+      <h2>PROFILE</h2>
+      <p class="profile-text">欠けた月のように不完全でも、誰かの心に寄り添う旋律を奏でます。</p>
+    </section>
+
+    <section>
+      <h2>LINKS</h2>
+      <div class="links">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.nicovideo.jp/" target="_blank" rel="noopener noreferrer">ニコニコ動画</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const starsContainer = document.getElementById("stars");
+    const starCount = 36;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDelay = (Math.random() * 3.5).toFixed(2) + "s";
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>

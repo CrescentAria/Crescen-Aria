@@ -6,7 +6,7 @@
   <title>Crescent Aria | Official Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -15,7 +15,7 @@
         radial-gradient(circle at 12% 10%, rgba(126, 74, 189, 0.34) 0%, rgba(74, 42, 128, 0.14) 28%, transparent 55%),
         radial-gradient(circle at 50% 18%, #161b2e 0%, #090b12 65%, #05060a 100%);
       color: #f4f5f8;
-      font-family: "Zen Old Mincho",Great Vibes, Cormorant Garamond, "Hiragino Mincho ProN", serif;
+      font-family: "Zen Old Mincho", "Cormorant Garamond", "Hiragino Mincho ProN", serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,8 +54,7 @@
       margin: 0 auto 14px;
       animation: floatMoon 5.5s ease-in-out infinite;
     }
-IMG_0809.jpeg
-    {
+    .moon-img {
       width: 100%;
       height: auto;
       display: block;
@@ -69,12 +68,12 @@ IMG_0809.jpeg
     }
 
     h1 {
-      font-family: "Cinzel", "Zen Old Mincho", serif;
-      font-size: clamp(28px, 6vw, 42px);
-      letter-spacing: 0.14em;
-      font-weight: 600;
-      margin-bottom: 10px;
-      text-shadow: 0 0 22px rgba(190, 165, 255, 0.22);
+      font-family: "Great Vibes", "Cormorant Garamond", "Cinzel", cursive;
+      font-size: clamp(42px, 9vw, 62px);
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      margin-bottom: 8px;
+      text-shadow: 0 0 24px rgba(190, 165, 255, 0.28);
     }
     .subtitle {
       font-family: "Cinzel", sans-serif;
@@ -152,137 +151,24 @@ IMG_0809.jpeg
       padding-top: 2px;
       padding-bottom: 4px;
     }
-    .member-card {
+    .member-card {<div class="member-list">
+  <div class="member-card">
+    <div>▶ 🎤依琉歌（Iruka）/ leader</div>
+    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+ボーカルの依琉歌です🐬
+    </div>
+  </div>
+  <div class="member-card">
+    <div>▶ 🌙るる(Ruru)/ video editor </div>
+    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+動画編集しています！
+　<div class="member-card">
+    <div>▶ 🌙葵(Aoi)/ video editor </div>
+    <div style="font-size: 13px; color: rgba(244, 245, 248, 0.75); margin-top: 6px; line-height: 1.6;">
+      ここに2人目の自己紹介文を書くよ。                  
+    </div>
+  </div>
+</div>
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 15px 18px;
-      text-align: left;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-      transform: translateY(-6px);
-      opacity: 0;
-      transition: transform 0.35s ease, opacity 0.35s ease, background 0.25s ease;
-    }
-    .member-panel.is-open .member-card {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    .member-panel.is-open .member-card:nth-child(2) {
-      transition-delay: 0.07s;
-    }
-    .member-card:hover {
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .news-text {
-      font-size: 15px;
-      line-height: 1.85;
-      letter-spacing: 0.03em;
-      color: rgba(244, 245, 248, 0.92);
-    }
-    .profile-text {
-      font-size: 15px;
-      line-height: 1.95;
-      letter-spacing: 0.04em;
-      color: rgba(244, 245, 248, 0.92);
-    }
-    .links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .links a {
-      color: #d8dcff;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-    .links a:hover {
-      color: #ffffff;
-    }
-  </style>
-</head>
-<body>
-  <div class="stars" id="stars"></div>
-  <main class="container">
-    <header>
-      <div class="moon-stage">
-        <img src="moon.jpg" alt="Crescent Aria Moon" class="moon-img" />
-      </div>
-      <h1>Crescent Aria</h1>
-      <p class="subtitle">Official Website</p>
-    </header>
-
-    <section>
-      <button
-        type="button"
-        class="member-toggle"
-        id="memberToggle"
-        aria-expanded="false"
-        aria-controls="memberPanel"
-      >
-        <span>MEMBER</span>
-        <span class="chevron" aria-hidden="true">▼</span>
-      </button>
-
-      <div class="member-panel" id="memberPanel">
-        <div class="member-panel-inner">
-          <div class="member-list">
-            <div class="member-card">▶ 🎤依琉歌（Iruka）/ leader</div>
-            <div class="member-card">▶ 🌙メンバー名 / 担当パート</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>NEWS</h2>
-      <p class="news-text">2026.12.XX Crescent Aria 公式サイト（仮）開設！</p>
-    </section>
-
-    <section>
-      <h2>PROFILE</h2>
-      <p class="profile-text">欠けた月のように不完全でも、誰かの心に寄り添う旋律を奏でます。</p>
-    </section>
-
-    <section>
-      <h2>LINKS</h2>
-      <div class="links">
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://www.nicovideo.jp/" target="_blank" rel="noopener noreferrer">ニコニコ動画</a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // MEMBERタップで開閉
-    const memberToggle = document.getElementById("memberToggle");
-    const memberPanel = document.getElementById("memberPanel");
-
-    memberToggle.addEventListener("click", () => {
-      const isOpen = memberToggle.getAttribute("aria-expanded") === "true";
-      memberToggle.setAttribute("aria-expanded", String(!isOpen));
-      memberPanel.classList.toggle("is-open", !isOpen);
-    });
-
-    // 星空の生成
-    const starsContainer = document.getElementById("stars");
-    const starCount = 36;
-    for (let i = 0; i < starCount; i++) {
-      const star = document.createElement("span");
-      star.className = "star";
-      const size = Math.random() * 2.5 + 1;
-      star.style.width = size + "px";
-      star.style.height = size + "px";
-      star.style.top = Math.random() * 100 + "%";
-      star.style.left = Math.random() * 100 + "%";
-      star.style.animationDelay = (Math.random() * 3.5).toFixed(2) + "s";
-      starsContainer.appendChild(star);
-    }
-  </script>
-</body>
-</html>
+      border-radius: 10

@@ -33,7 +33,6 @@ body {
   50% { opacity: 0.95; transform: scale(1.15); }
 }
 
-/* 右上MENUボタン */
 .menu-btn {
   position: fixed;
   top: 18px;
@@ -63,7 +62,6 @@ body {
   transform: scale(0.97);
 }
 
-/* メニュー背景オーバーレイ＆ドロワー */
 .menu-backdrop {
   position: fixed;
   inset: 0;
@@ -164,75 +162,6 @@ body {
   opacity: 0.9;
 }
 
-/* 最新動画・モットーの開閉パネル */
-.special-box {
-  margin-top: 22px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(243, 198, 95, 0.28);
-  border-radius: 14px;
-  padding: 20px 18px;
-  text-align: left;
-  animation: fadePanel 0.3s ease;
-}
-@keyframes fadePanel {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.special-box-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.special-box-title {
-  font-family: "Cinzel", "Zen Old Mincho", serif;
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  color: #f3c65f;
-  font-weight: 700;
-}
-.mini-close-btn {
-  background: transparent;
-  border: none;
-  color: rgba(244, 245, 248, 0.7);
-  font-size: 13px;
-  cursor: pointer;
-  padding: 2px 6px;
-}
-.mini-close-btn:hover {
-  color: #ffffff;
-}
-.video-card {
-  background: rgba(9, 11, 22, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  padding: 14px;
-}
-.video-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 6px;
-  line-height: 1.5;
-}
-.video-meta {
-  font-size: 12px;
-  color: rgba(244, 245, 248, 0.72);
-  margin-bottom: 10px;
-}
-.video-link {
-  display: inline-block;
-  color: #d8dcff;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.motto-quote {
-  font-size: 15px;
-  line-height: 1.9;
-  letter-spacing: 0.05em;
-  color: rgba(244, 245, 248, 0.94);
-}
-
 .container {
   position: relative;
   z-index: 1;
@@ -240,7 +169,6 @@ body {
   max-width: 560px;
 }
 
-/* 自作イラストの月をふわっと浮かせる */
 .moon-stage {
   width: 150px;
   margin: 0 auto 14px;
@@ -276,7 +204,6 @@ section {
   margin-bottom: 44px;
 }
 
-/* MEMBERタップ開閉ボタン */
 .member-toggle {
   display: inline-flex;
   align-items: center;
@@ -320,7 +247,6 @@ h2 {
   font-weight: 700;
 }
 
-/* メンバー一覧のスライド＆フェード演出 */
 .member-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -357,16 +283,37 @@ h2 {
   transform: translateY(0);
   opacity: 1;
 }
-.member-panel.is-open .member-card:nth-child(2) {
-  transition-delay: 0.07s;
-}
-.member-panel.is-open .member-card:nth-child(3) {
-  transition-delay: 0.14s;
-}
+.member-panel.is-open .member-card:nth-child(2) { transition-delay: 0.06s; }
+.member-panel.is-open .member-card:nth-child(3) { transition-delay: 0.12s; }
+.member-panel.is-open .member-card:nth-child(4) { transition-delay: 0.18s; }
+.member-panel.is-open .member-card:nth-child(5) { transition-delay: 0.24s; }
+.member-panel.is-open .member-card:nth-child(6) { transition-delay: 0.30s; }
+.member-panel.is-open .member-card:nth-child(7) { transition-delay: 0.36s; }
 .member-card:hover {
   background: rgba(255, 255, 255, 0.07);
 }
 
-.news-text {
+.news-text,
+.profile-text {
   font-size: 15px;
-  line-height: 1
+  line-height: 1.85;
+  color: rgba(244, 245, 248, 0.9);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.links a {
+  color: #f3c65f;
+  text-decoration: none;
+  border: 1px solid rgba(243, 198, 95, 0.35);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+.links a:hover {
+  background: rgba(243, 198, 95, 0.14);
+}
